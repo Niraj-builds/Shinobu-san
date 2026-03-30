@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meri Shinobu San 💜</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #1a0a2e;
+            --primary: #9b59b6;
+            --secondary: #f48fb1;
+            --text-light: #fce4ec;
+            --glass-bg: rgba(244, 143, 177, 0.08);
+            --glass-border: rgba(244, 143, 177, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at top right, #2a1145, transparent 40%),
+                              radial-gradient(circle at bottom left, #38153b, transparent 40%);
+        }
+
+        h1, h2, h3 { font-family: 'Cinzel', serif; }
+        .cursive { font-family: 'Dancing Script', cursive; }
+
+        /* Glassmorphism Utility */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(244, 143, 177, 0.4);
+        }
+
+        section {
+            min-height: 100vh;
+            padding: 4rem 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Scroll Animation Classes */
+        .hidden { opacity: 0; transform: translateY(50px); transition: all 1s ease; }
+        .show { opacity: 1; transform: translateY(0); }
+
+        /* Page 1: Hero */
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1200px;
+        }
+        .hero-text h1 {
+            font-size: 4rem;
+            text-shadow: 0 0 20px var(--primary);
+            margin-bottom: 1rem;
+        }
+        .hero-text p { font-size: 1.5rem; color: var(--secondary); margin-bottom: 2rem; }
+        .shinobu-img {
+            width: 400px;
+            height: 500px;
+            border-radius: 20px;
+            object-fit: cover;
+            box-shadow: 0 0 30px var(--primary);
+            /* Add your image link below in HTML */
+        }
+        .shinobu-details { margin-top: 2rem; max-width: 400px; }
+
+        /* Page 2: Timeline */
+        .timeline-card { max-width: 600px; margin: 1rem auto; text-align: left; }
+        .timeline-card h3 { color: var(--secondary); font-size: 1.8rem; margin-bottom: 1rem; }
+
+        /* Page 3: Gaura */
+        .gaura-text {
+            font-size: 6rem;
+            color: var(--secondary);
+            text-shadow: 0 0 30px var(--secondary), 0 0 60px var(--primary);
+            animation: pulse 2s infinite alternate;
+        }
+        .gaura-sub { text-align: center; max-width: 700px; font-size: 1.2rem; line-height: 1.8; margin-top: 2rem; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
+        }
+
+        /* Page 4: Closeness */
+        .closeness-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            max-width: 1000px;
+            margin-bottom: 2rem;
+        }
+        .shield-card { text-align: center; max-width: 600px; border-color: var(--primary); }
+
+        /* Page 5: Trend */
+        .trend-text { text-align: center; font-size: 1.8rem; line-height: 2; }
+        .heartbeat { width: 100%; height: 2px; background: var(--secondary); margin-top: 2rem; box-shadow: 0 0 10px var(--secondary); }
+
+        /* Page 6: Love Letter */
+        .letter-container {
+            max-width: 800px;
+            background: rgba(252, 228, 236, 0.05);
+            border: 2px solid var(--secondary);
+            font-size: 1.4rem;
+            line-height: 1.8;
+            padding: 3rem;
+        }
+
+        /* Page 7: Nicknames */
+        .pills-container { display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; max-width: 800px; }
+        .pill {
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .pill-meaning {
+            position: absolute; inset: 0; background: var(--primary);
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity 0.3s; font-size: 1rem;
+        }
+        .pill:hover .pill-meaning { opacity: 1; }
+
+        /* Butterflies Particle System */
+        .butterfly {
+            position: fixed;
+            color: var(--primary);
+            font-size: 1.5rem;
+            pointer-events: none;
+            z-index: 1;
+            animation: fly linear infinite;
+            filter: drop-shadow(0 0 5px var(--secondary));
+        }
+
+        @keyframes fly {
+            0% { transform: translateY(100vh) translateX(0) scale(0.5); opacity: 0; }
+            10% { opacity: 0.8; }
+            50% { transform: translateY(50vh) translateX(50px) scale(1); }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) translateX(-50px) scale(1.5); opacity: 0; }
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .hero-container, .closeness-grid { flex-direction: column; text-align: center; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .gaura-text { font-size: 4rem; }
+            .shinobu-img { width: 100%; height: auto; margin-top: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Butterflies Generation via JS -->
+
+    <!-- PAGE 1 -->
+    <section id="page1" class="hidden">
+        <div class="hero-container">
+            <div class="hero-text">
+                <h1 id="hero-title">Meri Shinobu San... 💜</h1>
+                <p>Yeh website sirf tumhare liye bani hai —<br>Mere dil ka ek chhota sa hissa...</p>
+                <div style="color: var(--secondary); font-size: 2rem;">🦋 🦋 🦋</div>
+                
+                <div class="glass-card shinobu-details">
+                    <h3 style="color: var(--secondary);">Shinobu Kocho 🌸</h3>
+                    <p><strong>Pehchaan:</strong> Insect Hashira</p>
+                    <p><strong>Style:</strong> Wisteria purple Haori</p>
+                    <p><strong>Personality:</strong> Muskurati rehti hai, par dil mein ek toofan chhupa ke rakhti hai.</p>
+                </div>
+            </div>
+            <div>
+                <!-- REPLACE THE SRC LINK WITH A GOOD SHINOBU FANART PNG -->
+                <img src="https://i.pinimg.com/originals/7e/63/1f/7e631fb2894578b8a4f4d2f07dcb594f.jpg" alt="Shinobu Kocho" class="shinobu-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section id="page2" class="hidden">
+        <h2 style="font-size: 3rem; color: var(--secondary); margin-bottom: 3rem;">Hamari Kahani Shuru Kahan Hui</h2>
+        
+        <div class="glass-card timeline-card">
+            <h3>Woh Pehla 'Hi' 💬 🫣</h3>
+            <p>Shuru hua tha sirf ek group chat se...<br>
+            Na koi plan tha, na koi irada —<br>
+            Par tum thi wahan, aur bas itna kaafi tha.<br>
+            GC mein pehli baar dekha tumhe,<br>
+            Aur dil ne kuch alag hi feel kiya. 🫣</p>
+        </div>
+
+        <div class="glass-card timeline-card">
+            <h3>Pehle Dost, Phir Jazbaat 🤝 💙</h3>
+            <p>Dheere dheere baat badhti gayi,<br>
+            Hansi mazak, raat ki baatein —<br>
+            Tum sirf ek 'contact' nahi thi ab,<br>
+            Tum meri favourite person ban gayi thi.<br>
+            Friends the hum — par dil thoda zyada jaanta tha. 😏</p>
+        </div>
+    </section>
+
+    <!-- PAGE 3 -->
+    <section id="page3" class="hidden">
+        <div class="gaura-text">✨ G A U R A ✨</div>
+        <div class="gaura-sub">
+            <p>Yeh sirf ek nickname nahi hai —<br>
+            Yeh mera pehla love letter tha tumhare liye.</p><br>
+            <p>Jab maine tumhe 'Gaura' bulaya tha,<br>
+            Tab dil mein ek baat thi jo zubaan pe nahi aayi —<br>
+            Ki tum mujhe sabse zyada sundar lagti ho.<br>
+            Gaura — Ujjwal. Roshan. Beautiful.<br>
+            Bilkul tumhari tarah. 🌸</p><br>
+            <p class="cursive" style="color: var(--secondary);">"Yeh moment... mujhe aaj bhi yaad hai. 💜"</p>
+        </div>
+    </section>
+
+    <!-- PAGE 4 -->
+    <section id="page4" class="hidden">
+        <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">Tum Aur Main — Kitne Kareeb</h2>
+        <div class="closeness-grid">
+            <div class="glass-card">
+                <h3 style="color: var(--primary);">Main 💙</h3>
+                <p>Main woh banda tha jo tumse<br>
+                Bina kuch maange sirf deta raha —<br>
+                Tumhari khushi ke liye jo bhi ho sake,<br>
+                Woh karna chahta tha.<br>
+                Jab tumhe koi takleef hoti thi,<br>
+                Toh mujhe zyada dard hota tha.</p>
+            </div>
+            <div class="glass-card">
+                <h3 style="color: var(--secondary);">Tum 🌸</h3>
+                <p>Aur tum woh thi,<br>
+                Jiske liye sab kuch karna<br>
+                Ek kaam nahi, ek khushi lagta tha.<br>
+                Tumhari awaaz sun ke din accha lagta tha,<br>
+                Tumhari ek smile ke liye kuch bhi kar deta.</p>
+            </div>
+        </div>
+        <div class="glass-card shield-card">
+            <h3>🛡️ Hamesha Saath</h3>
+            <p>Maine tumhe bachaya —<br>
+            Na sirf baahar se, balki woh pal bhi the<br>
+            Jab andar se toot rahi thi tum.<br>
+            Main tha. Hamesha. 💜</p>
+        </div>
+    </section>
+
+    <!-- PAGE 5 -->
+    <section id="page5" class="hidden">
+        <div class="trend-text cursive">
+            <p>Ek trend aaya...<br>
+            Sab bol rahe the 'I Love You'...<br>
+            Maine socha — main bhi bolunga.</p><br>
+            <p>Par jab bolne ki baari aayi,<br>
+            Yeh sirf ek trend nahi raha —<br>
+            Yeh mera sachcha pal tha.</p><br>
+            <p style="color: var(--secondary); font-size: 2.5rem;">
+            I Love You — yeh teen alfaaz<br>
+            Tumhare liye hamesha sacche the...<br>
+            Trend se pehle bhi.<br>
+            Trend ke baad bhi.<br>
+            Hamesha. 💜</p>
+        </div>
+        <div class="heartbeat"></div>
+    </section>
+
+    <!-- PAGE 6 -->
+    <section id="page6" class="hidden">
+        <div class="glass-card letter-container cursive">
+            <h2 style="text-align: center; color: var(--secondary); margin-bottom: 1.5rem; font-family: 'Dancing Script', cursive;">Mera I Love You</h2>
+            <p>Meri Pyaari Shinobu San,</p><br>
+            <p>Pata nahi kab hua —<br>
+            Par ek din aankhein khuli toh samjha<br>
+            Ki tum sirf ek insaan nahi ho mere liye,<br>
+            Tum woh jagah ho jahan dil chain pata hai.</p><br>
+            
+            <p>Jab tum nahi hoti, kuch adhura sa lagta hai.<br>
+            Jab tum hoti ho, sab kuch theek lagta hai.</p><br>
+
+            <p>Tumhe yaad hai na, jab pehli baar 'Gaura' kaha tha?<br>
+            Tab mujhe khud nahi pata tha —<br>
+            Par dil ne pehle hi keh diya tha jo zubaan ne baad mein kaha.</p><br>
+
+            <p>Tumhara nathkhat andaaz, woh galtiyan karne ka style 😄,<br>
+            Woh pal jab tum mere saath hoti ho —<br>
+            Sab mujhe bahut pyaara lagta hai.</p><br>
+
+            <p>Meri Cutie Patiuti, Meri Janu, Meri Darling Shinobu San —</p><br>
+            <p style="color: var(--secondary); font-weight: bold; font-size: 1.8rem;">
+            Main tumse pyaar karta hoon.<br>
+            Sachcha. Seedha. Bina kisi shart ke.</p><br>
+
+            <p style="text-align: right;">Hamesha tumhara,<br><strong>Tera Wala 💜</strong></p>
+        </div>
+    </section>
+
+    <!-- PAGE 7 -->
+    <section id="page7" class="hidden">
+        <h2 style="font-size: 3rem; margin-bottom: 3rem;">Tumhare Naam Ke Rang 🎨</h2>
+        <div class="pills-container">
+            <div class="glass-card pill">💜 Shinobu San <div class="pill-meaning">Meri pehchaan, mera ishq</div></div>
+            <div class="glass-card pill">🌸 Gaura <div class="pill-meaning">Sabse sundar — sirf tum</div></div>
+            <div class="glass-card pill">😄 Nathkhat <div class="pill-meaning">Kyunki tum kabhi seedhi nahi rehti</div></div>
+            <div class="glass-card pill">💛 Janu <div class="pill-meaning">Jaan se zyada</div></div>
+            <div class="glass-card pill">🌹 Darling <div class="pill-meaning">Dil ki rani</div></div>
+            <div class="glass-card pill">🍬 Cutie Patiuti <div class="pill-meaning">Chhoti si, pyaari si, meri si</div></div>
+        </div>
+    </section>
+
+    <!-- PAGE 8 -->
+    <section id="page8" class="hidden" style="text-align: center;">
+        <h2 style="font-size: 2.5rem; color: var(--text-light); line-height: 1.8;">
+            Tum meri Shinobu San ho —<br>
+            Demon Slayer wali nahi,<br>
+            <span style="color: var(--primary); font-size: 3.5rem;">Meri wali. 💜</span>
+        </h2><br><br>
+        <p style="font-size: 1.5rem; color: var(--secondary);">
+            Yeh website ek website nahi,<br>
+            Yeh mera dil hai —<br>
+            Tumhare liye khula, hamesha ke liye.
+        </p><br><br>
+        <h1 class="cursive" style="font-size: 4rem; text-shadow: 0 0 20px var(--secondary);">I Love You, Gaura. 🌸</h1>
+        
+        <p style="position: absolute; bottom: 20px; font-size: 0.9rem; opacity: 0.6;">Made with 💜 by — Tera Wala</p>
+    </section>
+
+    <script>
+        // Scroll Animation Logic
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if(entry.isIntersecting){
+                    entry.target.classList.add('show');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        const hiddenElements = document.querySelectorAll('.hidden');
+        hiddenElements.forEach((el) => observer.observe(el));
+
+        // Create Floating Butterflies 🦋
+        function createButterflies() {
+            const body = document.querySelector('body');
+            const butterflyCount = 20; // How many butterflies on screen
+
+            for(let i = 0; i < butterflyCount; i++) {
+                let butterfly = document.createElement('div');
+                butterfly.classList.add('butterfly');
+                butterfly.innerHTML = '🦋';
+                
+                // Randomize positions and speed
+                let left = Math.random() * 100; // 0 to 100vw
+                let duration = Math.random() * 10 + 10; // 10s to 20s
+                let delay = Math.random() * 10;
+                
+                butterfly.style.left = left + 'vw';
+                butterfly.style.animationDuration = duration + 's';
+                butterfly.style.animationDelay = delay + 's';
+                
+                body.appendChild(butterfly);
+            }
+        }
+
+        // Initialize butterflies
+        createButterflies();
+    </script>
+</body>
+</html>
